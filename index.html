@@ -2,54 +2,24 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sacha Julien, guide nature, audio-naturaliste et preneur de son : prises de son, ateliers, installations sonores.">
 <title>Sacha Julien — Cueilleur de sons</title>
-<!--<meta name="viewport" content="width=device-width, initial-scale=1.0">-->
 
 <style>
-  /* ===============================
-   MOBILE SIDEBAR FIX
-================================ */
-@media screen and (max-width: 768px) {
-    nav {
-        display: none; /* cache le menu sur mobile */
-    }
-
-    .content {
-        flex: 1;
-        margin-left: 0; /* occupe toute la largeur */
-    }
-}
-body {
-  display: flex;
-  min-height: 100vh;
-}
-/* MOBILE FIX */
-@media screen and (max-width: 768px) {
-    body {
-        flex-direction: column; /* empile le contenu verticalement */
-    }
-
-    nav {
-        display: none; /* cache le menu */
-    }
-
-    main, .content {
-        margin: 0;
-        width: 100%;
-        padding: 20px;
-    }
-}
 /* ===============================
    GLOBAL
 ================================ */
 body {
   margin: 0;
-  font-family: "Inter", "Lato", sans-serif;
+  font-family: "Inter", "Lato", Arial, sans-serif;
   background-color: #121212;
   color: #eee;
   display: flex;
   min-height: 100vh;
   letter-spacing: 0.2px;
+  position: relative;
+  overflow-x: hidden;
 }
 
 a {
@@ -75,7 +45,7 @@ nav {
 }
 
 nav h2 {
-  font-family: "Playfair Display", serif;
+  font-family: "Playfair Display", Georgia, serif;
   font-weight: 400;
   color: #f3b66c;
   margin: 30px 0;
@@ -97,22 +67,23 @@ nav h2 {
   opacity: 0.8;
 }
 .menu-section a:hover { opacity: 1; }
+
 .intro-quote {
   font-style: italic;
   font-size: 1.2em;
-  text-align: center;      /* centrer sur la page */
-  color: hsl(0, 0%, 99%);          /* couleur harmonisée avec ton thème */
-  margin: 10px auto 10px;  /* espace avant et après */
+  text-align: center;
+  color: hsl(0, 0%, 99%);
+  margin: 10px auto;
   line-height: 1.5;
-  max-width: 950px;        /* limite la largeur pour lisibilité */
+  max-width: 950px;
 }
 
 .intro-quote .author {
   display: block;
   margin-top: 8px;
   font-size: 0.9em;
-  font-style: normal;      /* on enlève l’italique pour l’auteur */
-  opacity: 0.8;            /* un peu plus discret */
+  font-style: normal;
+  opacity: 0.8;
 }
 
 /* ===============================
@@ -120,6 +91,7 @@ nav h2 {
 ================================ */
 .content {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
 }
@@ -141,7 +113,7 @@ footer {
    TITRES
 ================================ */
 h1 {
-  font-family: "Playfair Display", serif;
+  font-family: "Playfair Display", Georgia, serif;
   font-weight: 400;
   text-align: center;
   color: #f3b66c;
@@ -149,7 +121,7 @@ h1 {
 }
 
 .section-title {
-  font-family: "Playfair Display", serif;
+  font-family: "Playfair Display", Georgia, serif;
   font-weight: 400;
   font-size: 1.5em;
   margin: 30px 0 25px;
@@ -173,9 +145,8 @@ h1 {
   box-shadow: 0 6px 16px rgba(0,0,0,0.35);
 }
 
-
 .sound-card h3 {
-  font-family: "Playfair Display", serif;
+  font-family: "Playfair Display", Georgia, serif;
   font-weight: 400;
   font-size: 1.1em;
   text-align: center;
@@ -206,7 +177,7 @@ h1 {
   background: #1a1a1a;
   border-radius: 12px;
   padding: 26px;
-   max-width: 1100px;
+  max-width: 1100px;
   margin: 40px auto;
 }
 
@@ -215,12 +186,11 @@ h1 {
 ================================ */
 .atelier-text,
 .bio {
-  font-size: 1.em;
+  font-size: 1em;
   line-height: 1.7;
   text-align: justify;
-  text-justify: inter-word; /* répartit mieux les mots */
+  text-justify: inter-word;
 }
-
 
 .photo-grid {
   display: grid;
@@ -231,6 +201,7 @@ h1 {
 
 .photo-grid img {
   width: 100%;
+  height: auto;
   border-radius: 12px;
   box-shadow: 0 6px 18px rgba(0,0,0,0.4);
 }
@@ -256,26 +227,8 @@ h1 {
 }
 
 /* ===============================
-   MOBILE
+   MODE ÉCOUTE IMMERSIVE AUTO
 ================================ */
-@media (max-width: 900px) {
-  body { flex-direction: column; }
-  nav {
-    width: 100%;
-    flex-direction: row;
-    overflow-x: auto;
-  }
-  main { padding: 40px 24px; }
-}
-
-@media (max-width: 700px) {
-  .qui-suis-je {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-/* ===== MODE ÉCOUTE IMMERSIVE AUTO ===== */
-
 body.immersive {
   background-color: #0d0d0d;
   transition: background-color 0.6s ease;
@@ -302,26 +255,18 @@ body.immersive main > * {
 /* ===============================
    FOND FORÊT IMMERSIF
 ================================ */
-
-body {
-  position: relative;
-  overflow-x: hidden;
-}
-
-/* Image de fond */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background-image: url("images/setup11.jpg"); /* 🌲 image forêt */
+  background-image: url("images/setup11.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  opacity: 0.80; /* ← intensité du fond (0.12 à 0.25 conseillé) */
+  opacity: 0.80;
   z-index: -2;
 }
 
-/* Voile sombre pour lisibilité */
 body::after {
   content: "";
   position: fixed;
@@ -333,49 +278,61 @@ body::after {
   z-index: -1;
 }
 
+/* ===============================
+   MOBILE
+================================ */
+@media (max-width: 900px) {
+  body { flex-direction: column; }
 
+  /* Le menu reste visible : il passe en haut, sur plusieurs lignes */
+  nav {
+    width: 100%;
+    height: auto;
+    position: static;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px 20px;
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  nav h2 { margin: 0; }
+
+  .menu-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+
+  .menu-section h3 {
+    width: 100%;
+    margin: 0 0 4px;
+  }
+
+  .menu-section a { margin: 2px 0; }
+
+  main { padding: 30px 20px; }
+
+  .full-width-loups {
+    width: auto;
+    margin: 30px 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .qui-suis-je {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .grid { gap: 24px; }
+}
 </style>
 </head>
 
-
-
-
 <body>
 
-  <script>
-document.addEventListener("DOMContentLoaded", () => {
-  const cards = document.querySelectorAll('.sound-card');
-
-  cards.forEach(card => {
-    const iframe = card.querySelector('iframe');
-    if (!iframe) return;
-
-    const activate = () => {
-      document.body.classList.add('immersive');
-      cards.forEach(c => c.classList.remove('immersive-active'));
-      card.classList.add('immersive-active');
-      console.log("IMMERSIVE ON");
-    };
-
-    const deactivate = () => {
-      document.body.classList.remove('immersive');
-      card.classList.remove('immersive-active');
-      console.log("IMMERSIVE OFF");
-    };
-
-    iframe.addEventListener('mouseenter', activate);
-    iframe.addEventListener('click', activate);
-    iframe.addEventListener('focus', activate);
-
-    card.addEventListener('mouseleave', () => {
-      setTimeout(deactivate, 1200);
-    });
-  });
-});
-</script>
-
 <script>
-
 document.addEventListener("DOMContentLoaded", () => {
   const cards = document.querySelectorAll('.sound-card');
 
@@ -404,589 +361,543 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 </script>
+
 <nav>
   <h2>Sacha Julien</h2>
 
   <div class="menu-section">
     <h3>Prises de son</h3>
     <a href="#oiseaux">Oiseaux</a>
-    <a href="#Mammifères">Mammifères</a>
-   <a href="#Insectes">Insectes</a>
-
-    <a href ="#Troupeaux">Troupeaux</a>
-    <a href="#Géophonie">Géophonie</a>
-    <a href="#Paysages sonores">Paysages sonores</a>
-
-    <a href="#autres">Anthropophonie</a>
+    <a href="#mammiferes">Mammifères</a>
+    <a href="#insectes">Insectes</a>
+    <a href="#troupeaux">Troupeaux</a>
+    <a href="#geophonie">Géophonie</a>
+    <a href="#paysages-sonores">Paysages sonores</a>
+    <a href="#anthropophonie">Anthropophonie</a>
   </div>
 
   <div class="menu-section">
     <h3>Propositions</h3>
-            <a href="#Interventions">Interventions</a>
-
-    <a href="#Ateliers">Ateliers</a>
-
+    <a href="#interventions">Interventions</a>
+    <a href="#ateliers">Ateliers</a>
     <a href="#workshops">Workshops</a>
     <a href="#installations">Installations</a>
-    
   </div>
 
-   <div class="menu-section">
-    <h3>A propos</h3>
-      <a href="#qui-suis-je">Qui suis-je</a>
-    <a href="#materiel">Materiel</a>
+  <div class="menu-section">
+    <h3>À propos</h3>
+    <a href="#qui-suis-je">Qui suis-je</a>
+    <a href="#materiel">Matériel</a>
     <a href="#contact">Contact</a>
-      </div>
-
+  </div>
 </nav>
+
 <div class="content">
 <main>
   <h1>Prises de son - Phonographies - Fragments sonores</h1>
-<p class="intro-quote">
-  « L’enregistrement field recording n’est pas une composition musicale. Il s’agit d’une captation pure et simple de l’environnement sonore. 
-Il offre à l’auditeur une expérience sensorielle qui n’implique que l’ouïe, c’est alors à lui de compléter, par l’attention et l’imagination,
-l’information structurellement incomplète qui lui est proposée. En ce sens, il y a une véritable proposition artistique, une stimulation de 
-l’auditeur par un preneur de son qui décide de tendre son micro à un endroit et un moment donnés»  
-  <span class="author">— Jean-Grégoire Muller</span>
 
-</p>
-
-
-  <p class="intro">
- </p>
+  <p class="intro-quote">
+    «&nbsp;L’enregistrement field recording n’est pas une composition musicale. Il s’agit d’une captation pure et simple de l’environnement sonore.
+    Il offre à l’auditeur une expérience sensorielle qui n’implique que l’ouïe, c’est alors à lui de compléter, par l’attention et l’imagination,
+    l’information structurellement incomplète qui lui est proposée. En ce sens, il y a une véritable proposition artistique, une stimulation de
+    l’auditeur par un preneur de son qui décide de tendre son micro à un endroit et un moment donnés.&nbsp;»
+    <span class="author">— Jean-Grégoire Muller</span>
+  </p>
 
   <!-- OISEAUX -->
   <h2 class="section-title" id="oiseaux">Chants d'oiseaux</h2>
   <div class="grid">
-     <!-- Blongios nain -->
+
     <div class="sound-card">
-      <h3>Blongios nain au lac du Salagou (Hérault)
-      </h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/725451/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725451/" target="_blank">Ecouter sur Freesound</a></p>
-      
+      <h3>Blongios nain au lac du Salagou (Hérault)</h3>
+      <iframe loading="lazy" title="Freesound : Blongios nain au lac du Salagou" src="https://freesound.org/embed/sound/iframe/725451/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725451/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
 
-      <div class="sound-card">
-
+    <div class="sound-card">
       <h3>Troglodyte mignon - tout proche (Isère)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/734533/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/734533/" target="_blank">Ecouter sur Freesound</a></p>
-    </div>
-
-
-    
-          <!--Pinson des arbres  -->
-    <div class="sound-card">
-      <h3>Pinson des arbres - chrus matinal (Madère)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/724592/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/724592/" target="_blank">Ecouter sur Freesound</a></p>
+      <iframe loading="lazy" title="Freesound : Troglodyte mignon" src="https://freesound.org/embed/sound/iframe/734533/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/734533/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
 
     <div class="sound-card">
-
-      <h3>Merle noir - chorus matinal - Solo (Hérault) </h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/725332/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725332/" target="_blank">Ecouter sur Freesound</a></p>
+      <h3>Pinson des arbres - chorus matinal (Madère)</h3>
+      <iframe loading="lazy" title="Freesound : Pinson des arbres, chorus matinal" src="https://freesound.org/embed/sound/iframe/724592/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/724592/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
 
-         <!-- Rossignol -->
     <div class="sound-card">
-      <h3>Rossignol Philomèle - tout proche (Var)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/724598/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/724598/" target="_blank">Ecouter sur Freesound</a></p>
+      <h3>Merle noir - chorus matinal - Solo (Hérault)</h3>
+      <iframe loading="lazy" title="Freesound : Merle noir, chorus matinal" src="https://freesound.org/embed/sound/iframe/725332/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725332/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
 
- <!--Roitelet triple beandeau  -->
+    <div class="sound-card">
+      <h3>Rossignol philomèle - tout proche (Var)</h3>
+      <iframe loading="lazy" title="Freesound : Rossignol philomèle" src="https://freesound.org/embed/sound/iframe/724598/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/724598/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
+    </div>
+
     <div class="sound-card">
       <h3>Roitelet triple-bandeau (Hérault)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/724597/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/724597/" target="_blank">Ecouter sur Freesound</a></p>
+      <iframe loading="lazy" title="Freesound : Roitelet triple-bandeau" src="https://freesound.org/embed/sound/iframe/724597/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/724597/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
-    <!--Pinson des arbres  -->
+
     <div class="sound-card">
       <h3>Pinson des arbres - tout proche (Hérault)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/725218/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725218/" target="_blank">Ecouter sur Freesound</a></p>
+      <iframe loading="lazy" title="Freesound : Pinson des arbres" src="https://freesound.org/embed/sound/iframe/725218/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725218/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
 
-      <!--Merle noir madeira -->
     <div class="sound-card">
       <h3>Merle noir - tout proche (Madère)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/725045/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725045/" target="_blank">Ecouter sur Freesound</a></p>
+      <iframe loading="lazy" title="Freesound : Merle noir, tout proche" src="https://freesound.org/embed/sound/iframe/725045/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725045/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
 
-        <div class="sound-card">
-
+    <div class="sound-card">
       <h3>Roitelet triple-bandeau (Hérault)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/725322/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725322/" target="_blank">Ecouter sur Freesound</a></p>
+      <iframe loading="lazy" title="Freesound : Roitelet triple-bandeau" src="https://freesound.org/embed/sound/iframe/725322/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725322/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
-       <!--Merle  -->
+
     <div class="sound-card">
       <h3>Merle noir (Madère)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/725046/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725046/" target="_blank">Ecouter sur Freesound</a></p>
+      <iframe loading="lazy" title="Freesound : Merle noir" src="https://freesound.org/embed/sound/iframe/725046/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725046/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
-    
-    <!-- Fauvette à tête noire -->
+
+    <!-- À VÉRIFIER : le lecteur (725333) et le lien (725034) ont deux numéros différents -->
     <div class="sound-card">
       <h3>Fauvette à tête noire – chant court (Hérault)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/725333/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725034/" target="_blank">Ecouter sur Freesound</a></p>
+      <iframe loading="lazy" title="Freesound : Fauvette à tête noire, chant court" src="https://freesound.org/embed/sound/iframe/725333/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725034/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
-    <!--Rouge gorge -->
+
     <div class="sound-card">
       <h3>Rouge-gorge - tout proche (Hérault)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/725323/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725323/" target="_blank">Ecouter sur Freesound</a></p>
+      <iframe loading="lazy" title="Freesound : Rouge-gorge, tout proche" src="https://freesound.org/embed/sound/iframe/725323/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725323/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
-    <!-- Merle noir -->
+
+    <!-- À VÉRIFIER : même son (725332) que « Merle noir - chorus matinal - Solo » plus haut -->
     <div class="sound-card">
       <h3>Merle noir (Hérault)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/725332/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725332/" target="_blank">Ecouter sur Freesound</a></p>
-    </div>
-    <!-- Rouge-gorge -->
-    <div class="sound-card">
-      <h3>Rouge‑gorge (Hérault)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/725215/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725215/" target="_blank">Ecouter sur Freesound</a></p>
+      <iframe loading="lazy" title="Freesound : Merle noir" src="https://freesound.org/embed/sound/iframe/725332/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725332/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
 
-  <!--Merle noir madeira -->
+    <div class="sound-card">
+      <h3>Rouge-gorge (Hérault)</h3>
+      <iframe loading="lazy" title="Freesound : Rouge-gorge" src="https://freesound.org/embed/sound/iframe/725215/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725215/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
+    </div>
+
+    <!-- À VÉRIFIER : même son (725045) que « Merle noir - tout proche (Madère) » plus haut -->
     <div class="sound-card">
       <h3>Fauvette à tête noire (Hérault)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/725045/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725045/" target="_blank">Ecouter sur Freesound</a></p>
+      <iframe loading="lazy" title="Freesound : Fauvette à tête noire" src="https://freesound.org/embed/sound/iframe/725045/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725045/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
   </div>
-  <!-- FAUNE SAUVAGE -->
-  <h2 class="section-title" id="Mammifères">Mammifères sauvages</h2>
 
-  <!-- Full-width Loups -->
+  <!-- MAMMIFÈRES -->
+  <h2 class="section-title" id="mammiferes">Mammifères sauvages</h2>
 
-  
   <div class="sound-card full-width-loups">
     <h3>Loups – hurlements spontanés (Vercors)</h3>
-    <iframe src="https://freesound.org/embed/sound/iframe/762242/simple/large/" scrolling="yes"></iframe>
-    <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/762242/" target="_blank">Ecouter sur Freesound</a></p>
+    <iframe loading="lazy" title="Freesound : Loups, hurlements spontanés" src="https://freesound.org/embed/sound/iframe/762242/simple/large/"></iframe>
+    <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/762242/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
   </div>
 
   <div class="sound-card full-width-loups">
-    <h3>Brâme du Cerf au coeur du Mercantour</h3>
-    <iframe src="https://freesound.org/embed/sound/iframe/725449/simple/large/" scrolling="yes"></iframe>
-    <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725449/" target="_blank">Ecouter sur Freesound</a></p>
+    <h3>Brame du cerf au cœur du Mercantour</h3>
+    <iframe loading="lazy" title="Freesound : Brame du cerf" src="https://freesound.org/embed/sound/iframe/725449/simple/large/"></iframe>
+    <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725449/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
   </div>
 
-  <!-- Grid normale pour les autres sons de loups -->
   <div class="grid">
     <div class="sound-card">
       <h3>Loups – adultes et jeunes au loin (Vercors)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/753896/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/753896/" target="_blank">Ecouter sur Freesound</a></p>
+      <iframe loading="lazy" title="Freesound : Loups, adultes et jeunes au loin" src="https://freesound.org/embed/sound/iframe/753896/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/753896/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
+
     <div class="sound-card">
       <h3>Loups – hurlements provoqués (humains)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/753893/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/753893/" target="_blank">Ecouter sur Freesound</a></p>
+      <iframe loading="lazy" title="Freesound : Loups, hurlements provoqués" src="https://freesound.org/embed/sound/iframe/753893/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/753893/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
-      <div class="sound-card">
+
+    <div class="sound-card">
       <h3>Aboiements de chevreuil dans la forêt de Saou (Drôme)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/724578/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/724578/" target="_blank">Ecouter sur Freesound</a></p>
+      <iframe loading="lazy" title="Freesound : Aboiements de chevreuil" src="https://freesound.org/embed/sound/iframe/724578/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/724578/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
   </div>
 
-   <!-- Insectes -->
-  <h2 class="section-title" id="Insectes">Insectes</h2>
+  <!-- INSECTES -->
+  <h2 class="section-title" id="insectes">Insectes</h2>
   <div class="grid">
-     <!-- Fourmis micro contact -->
     <div class="sound-card">
-      <h3>Pas de fourmis sur micro contact (Isère)
-      </h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/734532/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/734532/" target="_blank">Ecouter sur Freesound</a></p>
-      
+      <h3>Pas de fourmis sur micro contact (Isère)</h3>
+      <iframe loading="lazy" title="Freesound : Pas de fourmis sur micro contact" src="https://freesound.org/embed/sound/iframe/734532/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/734532/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
+
     <div class="sound-card">
-      <h3>Fourmilière toute proche (Isère)
-      </h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/734531/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/734531/" target="_blank">Ecouter sur Freesound</a></p>
-      
-        </div>
-        </div>
+      <h3>Fourmilière toute proche (Isère)</h3>
+      <iframe loading="lazy" title="Freesound : Fourmilière toute proche" src="https://freesound.org/embed/sound/iframe/734531/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/734531/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
+    </div>
+  </div>
 
+  <!-- TROUPEAUX -->
+  <h2 class="section-title" id="troupeaux">Troupeaux</h2>
 
-  <!-- TROUPEAU -->
-  <h2 class="section-title" id="Troupeaux">Troupeaux</h2>
-
-  <!-- Full-width Loups -->
   <div class="sound-card full-width-loups">
     <h3>Passage d'un troupeau en montagne (Mercantour)</h3>
-    <iframe src="https://freesound.org/embed/sound/iframe/759899/simple/large/" scrolling="yes"></iframe>
-    <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/759899/" target="_blank">Ecouter sur Freesound</a></p>
+    <iframe loading="lazy" title="Freesound : Passage d'un troupeau en montagne" src="https://freesound.org/embed/sound/iframe/759899/simple/large/"></iframe>
+    <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/759899/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
   </div>
+
   <div class="grid">
-
-
-    <!-- Exemple : Troupeau – ambiance calme (1) -->
     <div class="sound-card">
       <h3>Troupeau – Braiement d'âne (Mercantour)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/759892/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/759892/" target="_blank">Ecouter sur Freesound</a></p>
+      <iframe loading="lazy" title="Freesound : Braiement d'âne" src="https://freesound.org/embed/sound/iframe/759892/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/759892/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
 
     <div class="sound-card">
       <h3>Troupeau – ambiance calme (Mercantour)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/759900/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/759900/" target="_blank">Ecouter sur Freesound</a></p>
+      <iframe loading="lazy" title="Freesound : Troupeau, ambiance calme" src="https://freesound.org/embed/sound/iframe/759900/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/759900/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
-  
+
     <div class="sound-card">
-      <h3>Sonnaille et brebis qui paturent (Mercantour)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/725357/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/embed/sound/iframe/725357/simple/large/" target="_blank">Ecouter sur Freesound</a></p>
+      <h3>Sonnaille et brebis qui pâturent (Mercantour)</h3>
+      <iframe loading="lazy" title="Freesound : Sonnaille et brebis qui pâturent" src="https://freesound.org/embed/sound/iframe/725357/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725357/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
   </div>
 
-  <!-- Geophonie -->
-  <h2 class="section-title" id="Géophonie">Geophonie</h2>
- 
-    <!--  (1) -->
-    <div class="sound-card full-width-loups">
-     
+  <!-- GÉOPHONIE -->
+  <h2 class="section-title" id="geophonie">Géophonie</h2>
 
-      <h3> Nuit d'orage dans le Dévoluy</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/740058/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/740058/" target="_blank">Ecouter sur Freesound</a></p>
+  <div class="sound-card full-width-loups">
+    <h3>Nuit d'orage dans le Dévoluy</h3>
+    <iframe loading="lazy" title="Freesound : Nuit d'orage dans le Dévoluy" src="https://freesound.org/embed/sound/iframe/740058/simple/large/"></iframe>
+    <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/740058/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
 
+    <h3>Tempête sur le Vercors</h3>
+    <iframe loading="lazy" title="Freesound : Tempête sur le Vercors" src="https://freesound.org/embed/sound/iframe/751619/simple/large/"></iframe>
+    <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/751619/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
+  </div>
 
-    
-      <h3> Tempête sur le Vercors</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/751619/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/751619/" target="_blank">Ecouter sur Freesound</a></p>
-</div>
-
-      <div class="grid">
+  <div class="grid">
     <div class="sound-card">
-      <h3> Passage d'eau dans une turbine (Vercors)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/734536/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/734536/" target="_blank">Ecouter sur Freesound</a></p>
-    </div>
-
-     <div class="sound-card">
-      <h3> Grotte du Bournillon (Vercors)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/734535/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/734535/" target="_blank">Ecouter sur Freesound</a></p>
+      <h3>Passage d'eau dans une turbine (Vercors)</h3>
+      <iframe loading="lazy" title="Freesound : Passage d'eau dans une turbine" src="https://freesound.org/embed/sound/iframe/734536/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/734536/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
 
     <div class="sound-card">
-      <h3> Rivière de l'Eyrieux - Hydrophone (Ardèche)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/725353/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725353/" target="_blank">Ecouter sur Freesound</a></p>
+      <h3>Grotte du Bournillon (Vercors)</h3>
+      <iframe loading="lazy" title="Freesound : Grotte du Bournillon" src="https://freesound.org/embed/sound/iframe/734535/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/734535/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
 
     <div class="sound-card">
-      <h3> Glace fondue - Glacière de Font d'Urle (Vercors)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/725340/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725340/" target="_blank">Ecouter sur Freesound</a></p>
+      <h3>Rivière de l'Eyrieux - hydrophone (Ardèche)</h3>
+      <iframe loading="lazy" title="Freesound : Rivière de l'Eyrieux, hydrophone" src="https://freesound.org/embed/sound/iframe/725353/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725353/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
 
-        <div class="sound-card">
-      <h3> Glace fondue - Glacière de Corrençon en Vercors </h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/725341/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725341/" target="_blank">Ecouter sur Freesound</a></p>
+    <div class="sound-card">
+      <h3>Glace fondue - Glacière de Font d'Urle (Vercors)</h3>
+      <iframe loading="lazy" title="Freesound : Glace fondue, Font d'Urle" src="https://freesound.org/embed/sound/iframe/725340/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725340/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
 
-        <div class="sound-card">
-      <h3> Gouttes percutent une goutière (Saint-Laurent du Pape) </h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/724593/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/724593/" target="_blank">Ecouter sur Freesound</a></p>
+    <div class="sound-card">
+      <h3>Glace fondue - Glacière de Corrençon-en-Vercors</h3>
+      <iframe loading="lazy" title="Freesound : Glace fondue, Corrençon-en-Vercors" src="https://freesound.org/embed/sound/iframe/725341/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725341/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
-</div>
 
-<!-- Paysages sonores -->
-  <h2 class="section-title" id="Paysages sonores">Paysages sonores</h2>
- 
-<div class="sound-card full-width-loups">
-     
+    <div class="sound-card">
+      <h3>Gouttes percutant une gouttière (Saint-Laurent-du-Pape)</h3>
+      <iframe loading="lazy" title="Freesound : Gouttes percutant une gouttière" src="https://freesound.org/embed/sound/iframe/724593/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/724593/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
+    </div>
+  </div>
 
-      <h3> Ambiance sonore de la forêt du Peuil (Isère)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/734530/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/734530/" target="_blank">Ecouter sur Freesound</a></p>
+  <!-- PAYSAGES SONORES -->
+  <h2 class="section-title" id="paysages-sonores">Paysages sonores</h2>
 
-</div>
+  <div class="sound-card full-width-loups">
+    <h3>Ambiance sonore de la forêt du Peuil (Isère)</h3>
+    <iframe loading="lazy" title="Freesound : Ambiance sonore de la forêt du Peuil" src="https://freesound.org/embed/sound/iframe/734530/simple/large/"></iframe>
+    <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/734530/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
+  </div>
 
-<div class="sound-card full-width-loups">
-     
+  <div class="sound-card full-width-loups">
+    <h3>Souffles à Port Leucate (Aude)</h3>
+    <iframe loading="lazy" title="Freesound : Souffles à Port Leucate" src="https://freesound.org/embed/sound/iframe/725103/simple/large/"></iframe>
+    <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725103/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
+  </div>
 
-      <h3>Souffles à Port Leucate (Aude)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/725103/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725103/" target="_blank">Ecouter sur Freesound</a></p>
+  <div class="grid">
+    <div class="sound-card">
+      <h3>Réveil du village de Sigonce (Alpes-de-Haute-Provence)</h3>
+      <iframe loading="lazy" title="Freesound : Réveil du village de Sigonce" src="https://freesound.org/embed/sound/iframe/734740/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/734740/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
+    </div>
 
-</div>
- <div class="grid">
-<div class="sound-card">
-     
+    <div class="sound-card">
+      <h3>Vagues proches, océan Atlantique (Finistère)</h3>
+      <iframe loading="lazy" title="Freesound : Vagues proches, océan Atlantique" src="https://freesound.org/embed/sound/iframe/724583/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/724583/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
+    </div>
+  </div>
 
-      <h3> Réveil du village de Sigonce (Alpes-de-Haute-Provence) </h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/734740/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/734740/" target="_blank">Ecouter sur Freesound</a></p>
-</div>
-<div class="sound-card">
-     
+  <!-- ANTHROPOPHONIE -->
+  <h2 class="section-title" id="anthropophonie">Anthropophonie</h2>
 
-      <h3> Vagues, proches, océan Atlantique (Finistère)</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/724583/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/724583/" target="_blank">Ecouter sur Freesound</a></p>
-</div>
-</div>
-
-<!-- autre sons -->
-  <h2 class="section-title" id="autres">Anthropophonie</h2>
-
-<div class="grid">
-
-         <div class="sound-card">
+  <div class="grid">
+    <div class="sound-card">
       <h3>Dévoilage d'une jante de vélo - Chambéry</h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/725106/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/embed/sound/iframe/725106/simple/large/" target="_blank">Ecouter sur Freesound</a></p>
-     </div>
-
-     <div class="sound-card">
-      <h3>Station de Tram - Grenoble</h3>
-
-       <iframe src="https://freesound.org/embed/sound/iframe/726342/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/embed/sound/iframe/726342/simple/large/" target="_blank">Ecouter sur Freesound</a></p>
+      <iframe loading="lazy" title="Freesound : Dévoilage d'une jante de vélo" src="https://freesound.org/embed/sound/iframe/725106/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725106/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
     </div>
 
     <div class="sound-card">
-      <h3>Netoyage d'un pétrin - Lozère </h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/727395/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/embed/sound/iframe/727395/simple/large/" target="_blank">Ecouter sur Freesound</a></p>
-     </div>
+      <h3>Station de tram - Grenoble</h3>
+      <iframe loading="lazy" title="Freesound : Station de tram" src="https://freesound.org/embed/sound/iframe/726342/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/726342/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
+    </div>
 
-     <div class="sound-card">
-      <h3>Eolienne Tripalium - Lozère </h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/727392/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/embed/sound/iframe/727392/simple/large/" target="_blank">Ecouter sur Freesound</a></p>
-     </div>
+    <div class="sound-card">
+      <h3>Nettoyage d'un pétrin - Lozère</h3>
+      <iframe loading="lazy" title="Freesound : Nettoyage d'un pétrin" src="https://freesound.org/embed/sound/iframe/727395/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/727395/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
+    </div>
 
-     
+    <div class="sound-card">
+      <h3>Éolienne Tripalium - Lozère</h3>
+      <iframe loading="lazy" title="Freesound : Éolienne Tripalium" src="https://freesound.org/embed/sound/iframe/727392/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/727392/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
+    </div>
 
-     <div class="sound-card">
-      <h3>Braises dans un four à pain - Lozère </h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/727387/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/embed/sound/iframe/727387/simple/large/" target="_blank">Ecouter sur Freesound</a></p>
-     </div>
+    <div class="sound-card">
+      <h3>Braises dans un four à pain - Lozère</h3>
+      <iframe loading="lazy" title="Freesound : Braises dans un four à pain" src="https://freesound.org/embed/sound/iframe/727387/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/727387/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
+    </div>
 
-       <div class="sound-card">
-      <h3>Câble téléphérique - Grenoble </h3>
-      <iframe src="https://freesound.org/embed/sound/iframe/726352/simple/large/" scrolling="yes"></iframe>
-      <p class="credits"><a href="https://freesound.org/embed/sound/iframe/726352/simple/large/" target="_blank">Ecouter sur Freesound</a></p>
-     </div>
-     </div>
+    <div class="sound-card">
+      <h3>Câble de téléphérique - Grenoble</h3>
+      <iframe loading="lazy" title="Freesound : Câble de téléphérique" src="https://freesound.org/embed/sound/iframe/726352/simple/large/"></iframe>
+      <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/726352/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
+    </div>
+  </div>
+
+  <!-- PROPOSITIONS -->
   <h1>Propositions</h1>
-  <h2 class="section-title" id="Interventions">Interventions</h2>
 
-<h3 class="project-title">
-<h3> Un voyage sonore à la maison autonomie de Tullins </h3>
-<p class="atelier-text">
-  Invitation par le photographe <a href="https://arnaudauria.com/modernes-a-la-campagne" target="_blank">Arnaud Auria</a> dans le cadre de son projet "Modernes à la 
-campagne" pour le volet "Trois transmissions" : <em> "Trois transmission étudie la manière dont les exploitations nucicoles
- passent de mains en mains au fil des générations. Ce projet étudie trois cas de figure particuliers, avec trois approches distinctes (film 
- documentaire, photo reportage, reportage participatif)".</em>
-</p>
-<p class="atelier-text">
-Durant cette intervention, les participant·es ont vécu un voyage sonore immobile et immersif. Le dispositif technique leur a permis de cheminer entres les 
-sons de l'océan, places de marché, estives et de troupeaux, brâme du cerf, jusqu'aux chemins enneigés des hauts plateaux du Vercors.
- </p>
- 
+  <h2 class="section-title" id="interventions">Interventions</h2>
 
-<div class="photo-grid">
-    <img src="images/Tullins1.jpg" alt="">
+  <h3>Un voyage sonore à la maison autonomie de Tullins</h3>
 
-    <img src="images/tullins06.jpg" alt="">
-
-  <img src="images/tullins3.jpg" alt="">
-
-  <img src="images/tullins7.jpg" alt="">
-  <img src="images/tullins5.jpg" alt="">
-  <img src="images/tullins2.jpg" alt="">
-
-© Photos Arnaud Auria
-</div>
-<h2 class="section-title" id="Ateliers">Ateliers</h2>
-  <h3>Festival Numéro Zero : Field recording et reconnaissance des chants des oiseaux</h3>
-
-<p class="atelier-text">
- Nous discuterons des bases techniques de l’enregistrement de terrain : les différences de configurations d’enregistrement, la diversité des microphones et le fonctionnement des enregistreurs. Nous profiterons ensuite de l’ambiance sonore matinale et d’une petite balade pour mettre en pratique ces techniques.
-
-<p class="atelier-text">
- Nous aurons une attention particulière sur les chants d’oiseaux - dont la captation mettra au défi nos compétences de preneur.euses de son - et nous formerons nos oreilles à identifier les espèces à l’origine de ces chants.
-</p>
-</p>
-
-<div class="photo-grid">
-    <img src="images/numerozero7.jpg" alt="Atelier d’écoute – prise de son collective">
-
-    <img src="images/numerozero5.jpg" alt="Atelier d’écoute – prise de son collective">
-
-  <img src="images/numerozero1.jpg" alt="Atelier d’écoute – prise de son collective">
-
-  <img src="images/numerozero3.jpg" alt="Atelier d’écoute – prise de son collective">
-  <img src="images/numerozero4.jpg" alt="Atelier d’écoute – prise de son collective">
-  <img src="images/numerozero6.jpg" alt="Atelier d’écoute – prise de son collective">
-</div>
-
+  <!-- À VÉRIFIER : citation reprise telle quelle ; comparer avec le texte d'origine d'Arnaud Auria -->
   <p class="atelier-text">
-  <h3>Formation Field recording pour Radio Campus</h3>
-  <p class="atelier-text">
-    Dans le cadre de la semaine de formation de Radio Campus Grenoble, une formation field recording, centrée sur la pratique de la captation sonore en milieu urbain
+    Invitation par le photographe <a href="https://arnaudauria.com/modernes-a-la-campagne" target="_blank" rel="noopener">Arnaud Auria</a> dans le cadre de son projet «&nbsp;Modernes à la campagne&nbsp;» pour le volet «&nbsp;Trois transmissions&nbsp;» : <em>«&nbsp;Trois transmission étudie la manière dont les exploitations nucicoles
+    passent de mains en mains au fil des générations. Ce projet étudie trois cas de figure particuliers, avec trois approches distinctes (film
+    documentaire, photo reportage, reportage participatif).&nbsp;»</em>
   </p>
 
+  <p class="atelier-text">
+    Durant cette intervention, les participant·es ont vécu un voyage sonore immobile et immersif. Le dispositif technique leur a permis de cheminer entre les
+    sons de l'océan, places de marché, estives et de troupeaux, brame du cerf, jusqu'aux chemins enneigés des hauts plateaux du Vercors.
   </p>
-<div class="photo-grid">
 
-<img src="images/atelierworkshop5.jpg">
-<img src="images/atelierworkshop6.jpg"> 
-<img src="images/atelierworkshop7.jpg">
-<img src="images/atelierworkshop3.jpg">
+  <div class="photo-grid">
+    <img loading="lazy" src="images/Tullins1.jpg" alt="Voyage sonore à la maison autonomie de Tullins">
+    <img loading="lazy" src="images/tullins06.jpg" alt="Voyage sonore à la maison autonomie de Tullins">
+    <img loading="lazy" src="images/tullins3.jpg" alt="Voyage sonore à la maison autonomie de Tullins">
+    <img loading="lazy" src="images/tullins7.jpg" alt="Voyage sonore à la maison autonomie de Tullins">
+    <img loading="lazy" src="images/tullins5.jpg" alt="Voyage sonore à la maison autonomie de Tullins">
+    <img loading="lazy" src="images/tullins2.jpg" alt="Voyage sonore à la maison autonomie de Tullins">
+  </div>
+  <p class="credits">© Photos Arnaud Auria</p>
 
-<img src="images/atelierworkshop8.jpg"> 
-</div>
+  <h2 class="section-title" id="ateliers">Ateliers</h2>
 
+  <h3>Festival Numéro Zero : field recording et reconnaissance des chants d'oiseaux</h3>
 
-<h2 class="section-title" id="installations">Installations</h2>
+  <p class="atelier-text">
+    Nous discuterons des bases techniques de l’enregistrement de terrain : les différences de configurations d’enregistrement, la diversité des microphones et le fonctionnement des enregistreurs. Nous profiterons ensuite de l’ambiance sonore matinale et d’une petite balade pour mettre en pratique ces techniques.
+  </p>
+
+  <p class="atelier-text">
+    Nous aurons une attention particulière sur les chants d’oiseaux - dont la captation mettra au défi nos compétences de preneur·euses de son - et nous formerons nos oreilles à identifier les espèces à l’origine de ces chants.
+  </p>
+
+  <div class="photo-grid">
+    <img loading="lazy" src="images/numerozero7.jpg" alt="Atelier d’écoute – prise de son collective">
+    <img loading="lazy" src="images/numerozero5.jpg" alt="Atelier d’écoute – prise de son collective">
+    <img loading="lazy" src="images/numerozero1.jpg" alt="Atelier d’écoute – prise de son collective">
+    <img loading="lazy" src="images/numerozero3.jpg" alt="Atelier d’écoute – prise de son collective">
+    <img loading="lazy" src="images/numerozero4.jpg" alt="Atelier d’écoute – prise de son collective">
+    <img loading="lazy" src="images/numerozero6.jpg" alt="Atelier d’écoute – prise de son collective">
+  </div>
+
+  <h3>Formation field recording pour Radio Campus</h3>
+
+  <p class="atelier-text">
+    Dans le cadre de la semaine de formation de Radio Campus Grenoble, une formation field recording, centrée sur la pratique de la captation sonore en milieu urbain.
+  </p>
+
+  <div class="photo-grid">
+    <img loading="lazy" src="images/atelierworkshop5.jpg" alt="Formation field recording pour Radio Campus Grenoble">
+    <img loading="lazy" src="images/atelierworkshop6.jpg" alt="Formation field recording pour Radio Campus Grenoble">
+    <img loading="lazy" src="images/atelierworkshop7.jpg" alt="Formation field recording pour Radio Campus Grenoble">
+    <img loading="lazy" src="images/atelierworkshop3.jpg" alt="Formation field recording pour Radio Campus Grenoble">
+    <img loading="lazy" src="images/atelierworkshop8.jpg" alt="Formation field recording pour Radio Campus Grenoble">
+  </div>
+
+  <h2 class="section-title" id="installations">Installations</h2>
+
   <h3>Découverte sonore d'un jardin urbain (Grenoble)</h3>
-  
-<div class="qui-suis-je">
-  <img src="images/microforet1.jpg" class="portrait"> 
-  <div class="sound-card">
- <div class="bio">
-  <p>
-<h2>Exposition sonore <em>in situ. </em> </h2> L’enjeu ici est de proposer d’écouter des facettes choisies du lieu, d’utiliser le matériel d’enregistrement comme des outils de décalage d’écoute voire de chercheur de son.
-Plusieurs dispositifs sonores sont proposés, installez-vous confortablement, et plongez dans l'écoute.
 
-<h3>Dispositif d’écoute 1 : L’écoute du vivant qui grouille </h3>
-Un microphone imperméable et sensible (hydrophone) plongé dans un compost très actif. On réalise en direct et avec ses oreilles que la vie grouille, court , glisse…
+  <div class="qui-suis-je">
+    <img loading="lazy" src="images/microforet1.jpg" class="portrait" alt="Installation sonore dans un jardin urbain">
+    <div class="sound-card">
+      <div class="bio">
+        <h2>Exposition sonore <em>in situ</em></h2>
+        <p>
+          L’enjeu ici est de proposer d’écouter des facettes choisies du lieu, d’utiliser le matériel d’enregistrement comme des outils de décalage d’écoute, voire de chercheur de son.
+          Plusieurs dispositifs sonores sont proposés, installez-vous confortablement, et plongez dans l'écoute.
+        </p>
 
-<h3>Dispositif d’écoute 2 : Un hydrophone plongé dans le puits </h3>
-Un hydrophone plongé dans un puits. Deux autres microphones (omnidirectionnels) sont disposés autour de la cavité du puits. Les trois microphones sont reliés à un enregistreur et à deux casques. L’hydrophone capte les sons qui se prpoagent dans l’eau du puits, les deux microphones omnidirectionnels captent la résonnance de la cavité. Les participant·es sont invité·s à faire fonctionner la poulie pour remplir le seau d’eau, à verser l’eau d’un arroser dans le puits et d’expérimenter les différents sons que l’on peut produire.
+        <h3>Dispositif d’écoute 1 : l’écoute du vivant qui grouille</h3>
+        <p>
+          Un microphone imperméable et sensible (hydrophone) plongé dans un compost très actif. On réalise en direct et avec ses oreilles que la vie grouille, court, glisse…
+        </p>
 
-<h3>Dispositif d’écoute 3 : Des micros dans les arbres. </h3>
-Deux microphones omnidirectionnels sont fixés en haut d’un arbre, dans les branches. Au pied de cet arbre des casques branchés à un enregistreur diffusent les sons captés tout là-haut. Les participants se retrouvent plongés à plusieurs mètres de hauteurs, dans le vent, le bruissement des feuilles et quelques chants d’oiseaux.
+        <h3>Dispositif d’écoute 2 : un hydrophone plongé dans le puits</h3>
+        <p>
+          Un hydrophone plongé dans un puits. Deux autres microphones (omnidirectionnels) sont disposés autour de la cavité du puits. Les trois microphones sont reliés à un enregistreur et à deux casques. L’hydrophone capte les sons qui se propagent dans l’eau du puits, les deux microphones omnidirectionnels captent la résonance de la cavité. Les participant·es sont invité·es à faire fonctionner la poulie pour remplir le seau d’eau, à verser l’eau d’un arrosoir dans le puits et à expérimenter les différents sons que l’on peut produire.
+        </p>
 
-<h3>Dispositif d’écoute 4 : Un micro dans la ruche </h3>
+        <h3>Dispositif d’écoute 3 : des micros dans les arbres</h3>
+        <p>
+          Deux microphones omnidirectionnels sont fixés en haut d’un arbre, dans les branches. Au pied de cet arbre, des casques branchés à un enregistreur diffusent les sons captés tout là-haut. Les participant·es se retrouvent plongé·es à plusieurs mètres de hauteur, dans le vent, le bruissement des feuilles et quelques chants d’oiseaux.
+        </p>
 
-Un microphone est branché à un système sans fil (HF). Il est introduit dans une ruche et relié à un enregistreur et des casques à une dizaine de mètres. Les participants se retrouvent immergé dans la ruche au cœur de la vie des abeilles. 
+        <h3>Dispositif d’écoute 4 : un micro dans la ruche</h3>
+        <p>
+          Un microphone est branché à un système sans fil (HF). Il est introduit dans une ruche et relié à un enregistreur et des casques à une dizaine de mètres. Les participant·es se retrouvent immergé·es au cœur de la vie des abeilles.
+        </p>
 
-<h3>Dispositif d’écoute 5  :  Des micros dans les hautes herbes </h3>
-Un couple stéréo constitué de deux microphones très sensibles installés dans les hautes herbes d’une zone laissée en friche. Là où l'œil ne distingue pas de vie, pouvons-nous capter des sons intéressants ?
-<h3>Dispositif d’écoute 6 :Un micro canon pour isoler les sons </h3> 
+        <h3>Dispositif d’écoute 5 : des micros dans les hautes herbes</h3>
+        <p>
+          Un couple stéréo constitué de deux microphones très sensibles installés dans les hautes herbes d’une zone laissée en friche. Là où l'œil ne distingue pas de vie, pouvons-nous capter des sons intéressants&nbsp;?
+        </p>
 
-Un microphone très directionnel est proposé. Les participants peuvent se promener dans le jardin pour cueillir les sons dénichés. 
-
-</p>
-
-
- </div>
-</div>
-</div>
+        <h3>Dispositif d’écoute 6 : un micro canon pour isoler les sons</h3>
+        <p>
+          Un microphone très directionnel est proposé. Les participant·es peuvent se promener dans le jardin pour cueillir les sons dénichés.
+        </p>
+      </div>
+    </div>
+  </div>
 
   <h2 class="section-title" id="workshops">Workshops</h2>
 
-<div class="atelier-text">
+  <div class="atelier-text">
+    <p>Participation à la WinterSchool du Centre de recherche sur l’espace sonore et l’environnement urbain (CRESSON, 2025)</p>
 
-  Participation à la WinterSchool centre de recherche sur l’espace sonore et l’environnement urbain (CRESSON, 2025) 
-  <p> « Échos du vivant », évoque autant l’effet sonore caractéristique des environnements montagnards et urbains, que l’expression d’un vivant en transformation, en mutation, qui agit comme un signal d’alerte nous incitant à une vigilance accrue face aux changements de nos espaces de vie.</p>
+    <p>«&nbsp;Échos du vivant&nbsp;» évoque autant l’effet sonore caractéristique des environnements montagnards et urbains, que l’expression d’un vivant en transformation, en mutation, qui agit comme un signal d’alerte nous incitant à une vigilance accrue face aux changements de nos espaces de vie.</p>
 
-<p> En élargissant les questions et méthodes historiques du laboratoire au-delà de l’humain, il s’agit d’explorer les interactions possibles entre les différentes facettes du vivant à travers le prisme sonore. Nous questionnerons ainsi les postures d’écoute et d’émission, humaines et non humaines, et leurs interactions avec l’environnement urbain. Comment se manifeste le son du vivant ? Quels éveils, décadrages, révélations cette écoute nous propose-t-elle ? Il s’agira d’expérimenter de nouvelles manières de connaître la ville, à travers des expériences sonores et des pratiques sensibles, qui nous invitent à la repenser et à la réinventer.</p>
+    <p>En élargissant les questions et méthodes historiques du laboratoire au-delà de l’humain, il s’agit d’explorer les interactions possibles entre les différentes facettes du vivant à travers le prisme sonore. Nous questionnerons ainsi les postures d’écoute et d’émission, humaines et non humaines, et leurs interactions avec l’environnement urbain.</p>
 
-<p>L’école d’hiver du CRESSON portera cette année une attention particulière au parc urbain Jean Verlhac, situé près de l’école d’architecture, au cœur du quartier de la Villeneuve, conçu autour d’un idéal de cohabitation entre nature et urbain (Clément, 1985). Quelle est aujourd’hui la réalité de cette cohabitation ? Comment développer une approche qui examine et comprend les environnements sonores urbains en intégrant l’ensemble du vivant, émetteur et récepteur ? Quels espaces et temps de convivialité entre les divers aspects du vivant cela peut-il engendrer, et quelles postures cela implique-t-il ? </p>
+    <p>Comment se manifeste le son du vivant&nbsp;? Quels éveils, décadrages, révélations cette écoute nous propose-t-elle&nbsp;? Il s’agira d’expérimenter de nouvelles manières de connaître la ville, à travers des expériences sonores et des pratiques sensibles, qui nous invitent à la repenser et à la réinventer.</p>
 
-  
-<div class="photo-grid">
+    <p>L’école d’hiver du CRESSON portera cette année une attention particulière au parc urbain Jean Verlhac, situé près de l’école d’architecture, au cœur du quartier de la Villeneuve, conçu autour d’un idéal de cohabitation entre nature et urbain (Clément, 1985). Quelle est aujourd’hui la réalité de cette cohabitation&nbsp;? Comment développer une approche qui examine et comprend les environnements sonores urbains en intégrant l’ensemble du vivant, émetteur et récepteur&nbsp;? Quels espaces et temps de convivialité entre les divers aspects du vivant cela peut-il engendrer, et quelles postures cela implique-t-il&nbsp;?</p>
 
+    <div class="photo-grid">
+      <img loading="lazy" src="images/winterschool.jpg" alt="WinterSchool du CRESSON, parc Jean Verlhac">
+      <img loading="lazy" src="images/winterschool3.jpg" alt="WinterSchool du CRESSON, parc Jean Verlhac">
+      <img loading="lazy" src="images/winterschool1.jpeg" alt="WinterSchool du CRESSON, parc Jean Verlhac">
+    </div>
+  </div>
 
-    <img src="images/winterschool.jpg" >
-<img src="images/winterschool3.jpg" >
-<img src="images/winterschool1.jpeg" >
- </div>
- </div>
-
- 
-  <h1>A propos</h1>
+  <!-- À PROPOS -->
+  <h1>À propos</h1>
 
   <h2 class="section-title" id="qui-suis-je">Qui suis-je</h2>
 
-<div class="qui-suis-je">
+  <div class="qui-suis-je">
+    <img src="images/photo1.jpg" alt="Portrait de Sacha Julien" class="portrait">
+    <div class="sound-card">
+      <div class="bio">
+        <p>
+          Je suis guide nature, audio-naturaliste et preneur de son. Passionné par l’étude et la compréhension du vivant, en particulier par l’évolution des chants des oiseaux, j’ai à cœur de partager et d’explorer ces mystères par une démarche qui mêle les approches scientifiques, sensibles et artistiques.
+        </p>
 
-  <img src="images/photo1.jpg" alt="Portrait de Sacha Julien" class="portrait">
-<div class="sound-card">
-  <div class="bio">
-    <p>
-    Je suis guide nature, audio-naturaliste et preneur de son. Passionné par l’étude et la compréhension du vivant, en particulier par l’évolution des chants des oiseaux, j’ai à cœur de partager et d’explorer ces mystères par une démarche qui mêle les approches scientifiques, sensibles et artistiques. 
+        <p>
+          Dans cette démarche, le son me sert de fil conducteur. L’écoute et la captation sonore sont de formidables moyens de plonger dans l’exploration du monde qui nous entoure. J’apprécie particulièrement les enregistrements de terrain, dits «&nbsp;field recording&nbsp;», véritables affûts sonores, permettant de (re)constituer des paysages… sonores&nbsp;!
+        </p>
 
-    </p>
-
-    <p>
-     Dans cette démarche, le son me sert de fil conducteur. L’écoute et la captation sonore sont de formidables moyens de plonger dans l’exploration du monde qui nous entoure. J’apprécie particulièrement les enregistrements de terrains, dits “field-recording” véritables affûts sonores, permettant de (re)constituer des paysages.. sonores ! 
-    </p>
-    <p>J’anime donc des balades à la découverte de l’environnement sonore, des ateliers de prises de son et des expositions sonores. 
-Le son offre aussi la possibilité de questionner le lien qu’il existe entre le monde vivant et les humains, par la récolte de témoignages oraux : quels échos ces chants d’oiseaux ont-ils dans notre langage, dans nos histoires et dans nos vies ?
- </p>
+        <p>
+          J’anime donc des balades à la découverte de l’environnement sonore, des ateliers de prise de son et des expositions sonores.
+          Le son offre aussi la possibilité de questionner le lien qui existe entre le monde vivant et les humains, par la récolte de témoignages oraux&nbsp;: quels échos ces chants d’oiseaux ont-ils dans notre langage, dans nos histoires et dans nos vies&nbsp;?
+        </p>
+      </div>
+    </div>
   </div>
-</div>
-</div>
 
+  <h2 class="section-title" id="materiel">Matériel</h2>
 
-<h2 class="section-title" id="materiel">Matériel</h2>
-<h3>Du métériel professionnel de prise de son</h3>
-Pour tenter de capter la finesse et a richesse du vivant, j'utilise du matériel professionnel. Bien souvent, je me sers de couples stéréophoniques
-dans différentes configurations : Blumlein, mid-side, ORTF. Ils sont associés à des protections contre le vent et connectés à des enregistreurs numériques.
-
-<h3>Du métériel pédagogique de prise de son</h3>
-<p class="atelier-text">
-Ce matériel a vocation à être manipulé par le public pour explorer la pratique de la prise de son.
-Divers microphones pour différentes configurations : 
-Une parabole, des microphone très directionnels, des hydrophones, des microphones contact, des microphones de repaortages...
-</p>
-
-<div class="photo-grid">
-
-
-    <img src="images/setup3.jpg" >
-<img src="images/setup11.jpg" >
-<img src="images/setup9.jpg" >
-    <img src="images/setup1.jpg" >
-
-<img src="images/setup10.JPG" >
-
-    <img src="images/setup4.jpg" >
-
-
-
-</div>
-
-<h2 class="section-title" id="contact">Contact</h2>
-
-<section class="contact-section">
-  <p>
-    Vous pouvez m'écrire par email : 
-    <a href="mailto:sacha.julien@protonmail.me">sacha.julien@protonmail.me</a>
+  <h3>Du matériel professionnel de prise de son</h3>
+  <p class="atelier-text">
+    Pour tenter de capter la finesse et la richesse du vivant, j'utilise du matériel professionnel. Bien souvent, je me sers de couples stéréophoniques
+    dans différentes configurations : Blumlein, mid-side, ORTF. Ils sont associés à des protections contre le vent et connectés à des enregistreurs numériques.
   </p>
-</section>
 
+  <h3>Du matériel pédagogique de prise de son</h3>
+  <p class="atelier-text">
+    Ce matériel a vocation à être manipulé par le public pour explorer la pratique de la prise de son.
+    Divers microphones pour différentes configurations : une parabole, des microphones très directionnels, des hydrophones, des microphones contact, des microphones de reportage…
+  </p>
 
+  <div class="photo-grid">
+    <img loading="lazy" src="images/setup3.jpg" alt="Matériel de prise de son">
+    <img loading="lazy" src="images/setup11.jpg" alt="Matériel de prise de son">
+    <img loading="lazy" src="images/setup9.jpg" alt="Matériel de prise de son">
+    <img loading="lazy" src="images/setup1.jpg" alt="Matériel de prise de son">
+    <img loading="lazy" src="images/setup10.JPG" alt="Matériel de prise de son">
+    <img loading="lazy" src="images/setup4.jpg" alt="Matériel de prise de son">
+  </div>
+
+  <h2 class="section-title" id="contact">Contact</h2>
+
+  <section class="contact-section">
+    <p>
+      Vous pouvez m'écrire par email :
+      <!-- À VÉRIFIER : l'extension « .me » est inhabituelle pour Proton (.com, proton.me, pm.me) -->
+      <a href="mailto:sacha.julien@protonmail.me">sacha.julien@protonmail.me</a>
+    </p>
+  </section>
 
 </main>
- <footer>
-    © 2026 Sacha Julien — Cueilleur de sons
-  </footer>
+
+<footer>
+  © 2026 Sacha Julien — Cueilleur de sons
+</footer>
 </div>
 
 </body>
+</html>
