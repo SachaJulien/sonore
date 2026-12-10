@@ -4,106 +4,152 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Sacha Julien, guide nature, audio-naturaliste et preneur de son : prises de son, ateliers, installations sonores.">
+<meta name="theme-color" content="#121212">
 <title>Sacha Julien — Cueilleur de sons</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
 
 <style>
 /* ===============================
-   GLOBAL
+   BASE
 ================================ */
+:root {
+  --bg: #121212;
+  --panel: rgba(26,26,26,0.72);
+  --line: rgba(255,255,255,0.10);
+  --accent: #f3b66c;
+  --text: #eee;
+  --muted: #aaa;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "Inter", "Lato", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
 body {
   margin: 0;
-  font-family: "Inter", "Lato", Arial, sans-serif;
-  background-color: #121212;
-  color: #eee;
-  display: flex;
-  min-height: 100vh;
+  font-family: var(--sans);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
   letter-spacing: 0.2px;
-  position: relative;
   overflow-x: hidden;
 }
 
-a {
-  color: #f3b66c;
-  text-decoration: none;
+a { color: var(--accent); text-decoration: none; }
+a:hover { opacity: 0.8; }
+
+/* Fond forêt */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("images/setup11.jpg") center / cover no-repeat;
+  opacity: 0.8;
+  z-index: -2;
 }
-a:hover { opacity: 0.85; }
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(rgba(18,18,18,0.72), rgba(18,18,18,0.93));
+  z-index: -1;
+}
 
 /* ===============================
-   SIDEBAR
+   EN-TÊTE / MENU
 ================================ */
-nav {
-  width: 160px;
-  background: #1a1a1a;
-  padding: 30px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
+.site-header {
   position: sticky;
   top: 0;
-  height: 100vh;
-  border-right: 1px solid rgba(255,255,255,0.06);
+  z-index: 20;
+  background: rgba(18,18,18,0.88);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  transition: opacity 0.6s ease;
 }
 
-nav h2 {
-  font-family: "Playfair Display", Georgia, serif;
-  font-weight: 400;
-  color: #f3b66c;
-  margin: 30px 0;
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
 }
 
-.menu-section h3 {
-  font-size: 0.8em;
-  letter-spacing: 1px;
+.brand {
+  font-family: var(--serif);
+  font-size: 1.35em;
+  color: var(--accent);
+  padding: 16px 0;
+  white-space: nowrap;
+}
+
+.menu {
+  display: flex;
+  gap: 34px;
+}
+
+.group {
+  position: relative;
+  padding: 18px 0;
+}
+
+.group > span {
+  font-size: 0.74em;
+  letter-spacing: 1.6px;
   text-transform: uppercase;
-  color: #f3b66c;
-  margin-bottom: 10px;
+  color: var(--accent);
+  cursor: default;
+  outline: none;
 }
 
-.menu-section a {
+.drop {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 190px;
+  padding: 14px 20px;
+  background: #1a1a1a;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.group:hover .drop,
+.group:focus-within .drop { display: block; }
+
+.drop a {
   display: block;
-  font-size: 0.9em;
-  margin: 6px 0;
-  color: #eee;
+  padding: 5px 0;
+  font-size: 0.88em;
+  color: var(--text);
   opacity: 0.8;
 }
-.menu-section a:hover { opacity: 1; }
-
-.intro-quote {
-  font-style: italic;
-  font-size: 1.2em;
-  text-align: center;
-  color: hsl(0, 0%, 99%);
-  margin: 10px auto;
-  line-height: 1.5;
-  max-width: 950px;
-}
-
-.intro-quote .author {
-  display: block;
-  margin-top: 8px;
-  font-size: 0.9em;
-  font-style: normal;
-  opacity: 0.8;
-}
+.drop a:hover { opacity: 1; }
 
 /* ===============================
-   LAYOUT
+   MISE EN PAGE
 ================================ */
-.content {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
 main {
-  flex: 1;
-  padding: 50px 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 32px 40px;
 }
 
 footer {
   text-align: center;
-  padding: 25px;
+  padding: 28px;
   background: #1a1a1a;
   color: #888;
   font-size: 0.8em;
@@ -113,287 +159,264 @@ footer {
    TITRES
 ================================ */
 h1 {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--serif);
   font-weight: 400;
+  font-size: 1.8em;
   text-align: center;
-  color: #f3b66c;
-  margin: 30px 0;
+  color: var(--accent);
+  margin: 40px 0 30px;
+  transition: opacity 0.6s ease;
 }
 
 .section-title {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--serif);
   font-weight: 400;
   font-size: 1.5em;
-  margin: 30px 0 25px;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin: 70px 0 28px;
   padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  transition: opacity 0.6s ease;
+}
+
+h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.intro-quote {
+  font-style: italic;
+  font-size: 1.1em;
+  text-align: center;
+  line-height: 1.6;
+  max-width: 900px;
+  margin: 10px auto 20px;
+  color: #fcfcfc;
+}
+
+.intro-quote .author {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.9em;
+  font-style: normal;
+  opacity: 0.8;
 }
 
 /* ===============================
-   GRID & CARTES
+   SONS
 ================================ */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 40px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 28px;
+  margin-bottom: 28px;
 }
 
 .sound-card {
-  background: #1a1a1a;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  transition: opacity 0.6s ease, box-shadow 0.6s ease;
 }
 
 .sound-card h3 {
-  font-family: "Playfair Display", Georgia, serif;
-  font-weight: 400;
-  font-size: 1.1em;
+  font-size: 1.05em;
   text-align: center;
-  color: #f3b66c;
-  margin-bottom: 14px;
+  margin: 0 0 12px;
 }
 
 .sound-card iframe {
+  display: block;
   width: 100%;
   height: 245px;
-  border: none;
+  border: 0;
   border-radius: 6px;
 }
 
 .credits {
-  font-size: 0.7em;
-  color: #aaa;
+  font-size: 0.72em;
+  color: var(--muted);
   text-align: center;
-  margin-top: 8px;
   font-style: italic;
+  margin: 8px 0 0;
 }
 
-/* ===============================
-   FULL WIDTH
-================================ */
-.full-width-loups {
-  width: 72%;
-  background: #1a1a1a;
-  border-radius: 12px;
-  padding: 26px;
-  max-width: 1100px;
-  margin: 40px auto;
+.wide {
+  max-width: 820px;
+  margin: 0 auto 28px;
 }
+.wide h3:not(:first-child) { margin-top: 26px; }
 
 /* ===============================
-   TEXTE & IMAGES
+   TEXTES & IMAGES
 ================================ */
 .atelier-text,
-.bio {
-  font-size: 1em;
-  line-height: 1.7;
-  text-align: justify;
-  text-justify: inter-word;
+main > h3 {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+main > h3 { margin-top: 44px; margin-bottom: 14px; font-size: 1.2em; }
+
+.atelier-text {
+  line-height: 1.75;
+  text-align: left;
+  hyphens: auto;
 }
 
 .photo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 25px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
   margin: 30px 0;
 }
 
 .photo-grid img {
+  display: block;
   width: 100%;
-  height: auto;
-  border-radius: 12px;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 8px;
 }
 
-.qui-suis-je {
+.about {
   display: flex;
-  gap: 30px;
-  align-items: center;
+  gap: 40px;
+  align-items: flex-start;
+  margin: 20px 0 10px;
 }
 
 .portrait {
-  width: 220px;
-  border-radius: 14px;
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  flex-shrink: 0;
 }
 
-/* ===============================
-   CONTACT
-================================ */
+.bio {
+  flex: 1;
+  line-height: 1.75;
+}
+.bio h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.3em;
+  color: var(--accent);
+  margin: 0 0 14px;
+}
+.bio h3 { font-size: 1.05em; margin: 26px 0 8px; }
+.bio p { margin: 0 0 14px; }
+
 .contact-section {
   max-width: 700px;
-  margin: 40px auto;
+  margin: 20px auto 40px;
   text-align: center;
 }
 
 /* ===============================
-   MODE ÉCOUTE IMMERSIVE AUTO
+   MODE ÉCOUTE IMMERSIVE
 ================================ */
-body.immersive {
-  background-color: #0d0d0d;
-  transition: background-color 0.6s ease;
-}
+body.immersive .site-header,
+body.immersive h1,
+body.immersive .section-title,
+body.immersive .sound-card:not(.immersive-active) { opacity: 0.25; }
 
-body.immersive nav {
-  opacity: 0.12;
-  pointer-events: none;
-  transition: opacity 0.6s ease;
-}
-
-body.immersive main > * {
-  opacity: 0.3;
-  transition: opacity 0.6s ease;
-}
-
-.sound-card.immersive-active {
-  opacity: 1 !important;
-  position: relative;
-  z-index: 5;
-  box-shadow: 0 0 0 1px rgba(243,182,108,0.25);
-}
-
-/* ===============================
-   FOND FORÊT IMMERSIF
-================================ */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image: url("images/setup11.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  opacity: 0.80;
-  z-index: -2;
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: linear-gradient(
-    rgba(18, 18, 18, 0.711),
-    rgba(18, 18, 18, 0.923)
-  );
-  z-index: -1;
+body.immersive .sound-card.immersive-active {
+  box-shadow: 0 0 0 1px rgba(243,182,108,0.35);
 }
 
 /* ===============================
    MOBILE
 ================================ */
 @media (max-width: 900px) {
-  body { flex-direction: column; }
+  .site-header { position: static; }
 
-  /* Le menu reste visible : il passe en haut, sur plusieurs lignes */
-  nav {
-    width: 100%;
-    height: auto;
-    position: static;
+  .header-inner {
     flex-direction: column;
-    gap: 14px;
-    padding: 16px 20px;
-    border-right: none;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
+    align-items: flex-start;
+    gap: 6px;
+    padding: 14px 20px;
   }
 
-  nav h2 { margin: 0; }
+  .brand { padding: 0; }
 
-  .menu-section {
+  .menu {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .group { padding: 0; }
+
+  .drop {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 16px;
+    gap: 2px 16px;
+    position: static;
+    min-width: 0;
+    padding: 4px 0 0;
+    background: none;
+    border: 0;
   }
-
-  .menu-section h3 {
-    width: 100%;
-    margin: 0 0 4px;
-  }
-
-  .menu-section a { margin: 2px 0; }
+  .drop a { padding: 2px 0; }
 
   main { padding: 30px 20px; }
-
-  .full-width-loups {
-    width: auto;
-    margin: 30px 0;
-  }
+  .section-title { margin-top: 56px; }
 }
 
 @media (max-width: 700px) {
-  .qui-suis-je {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .grid { gap: 24px; }
+  .about { flex-direction: column; }
+  .portrait { width: 200px; }
+  .grid { gap: 20px; }
 }
 </style>
 </head>
 
 <body>
 
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const cards = document.querySelectorAll('.sound-card');
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top">Sacha Julien</a>
 
-  cards.forEach(card => {
-    const iframe = card.querySelector('iframe');
-    if (!iframe) return;
+    <nav class="menu" aria-label="Menu principal">
+      <div class="group">
+        <span tabindex="0">Prises de son</span>
+        <div class="drop">
+          <a href="#oiseaux">Oiseaux</a>
+          <a href="#mammiferes">Mammifères</a>
+          <a href="#insectes">Insectes</a>
+          <a href="#troupeaux">Troupeaux</a>
+          <a href="#geophonie">Géophonie</a>
+          <a href="#paysages-sonores">Paysages sonores</a>
+          <a href="#anthropophonie">Anthropophonie</a>
+        </div>
+      </div>
 
-    const activate = () => {
-      document.body.classList.add('immersive');
-      cards.forEach(c => c.classList.remove('immersive-active'));
-      card.classList.add('immersive-active');
-    };
+      <div class="group">
+        <span tabindex="0">Propositions</span>
+        <div class="drop">
+          <a href="#interventions">Interventions</a>
+          <a href="#ateliers">Ateliers</a>
+          <a href="#workshops">Workshops</a>
+          <a href="#installations">Installations</a>
+        </div>
+      </div>
 
-    const deactivate = () => {
-      document.body.classList.remove('immersive');
-      card.classList.remove('immersive-active');
-    };
-
-    iframe.addEventListener('mouseenter', activate);
-    iframe.addEventListener('click', activate);
-    iframe.addEventListener('focus', activate);
-
-    card.addEventListener('mouseleave', () => {
-      setTimeout(deactivate, 1200);
-    });
-  });
-});
-</script>
-
-<nav>
-  <h2>Sacha Julien</h2>
-
-  <div class="menu-section">
-    <h3>Prises de son</h3>
-    <a href="#oiseaux">Oiseaux</a>
-    <a href="#mammiferes">Mammifères</a>
-    <a href="#insectes">Insectes</a>
-    <a href="#troupeaux">Troupeaux</a>
-    <a href="#geophonie">Géophonie</a>
-    <a href="#paysages-sonores">Paysages sonores</a>
-    <a href="#anthropophonie">Anthropophonie</a>
+      <div class="group">
+        <span tabindex="0">À propos</span>
+        <div class="drop">
+          <a href="#qui-suis-je">Qui suis-je</a>
+          <a href="#materiel">Matériel</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
   </div>
+</header>
 
-  <div class="menu-section">
-    <h3>Propositions</h3>
-    <a href="#interventions">Interventions</a>
-    <a href="#ateliers">Ateliers</a>
-    <a href="#workshops">Workshops</a>
-    <a href="#installations">Installations</a>
-  </div>
-
-  <div class="menu-section">
-    <h3>À propos</h3>
-    <a href="#qui-suis-je">Qui suis-je</a>
-    <a href="#materiel">Matériel</a>
-    <a href="#contact">Contact</a>
-  </div>
-</nav>
-
-<div class="content">
-<main>
+<main id="top">
   <h1>Prises de son - Phonographies - Fragments sonores</h1>
 
   <p class="intro-quote">
@@ -505,13 +528,13 @@ document.addEventListener("DOMContentLoaded", () => {
   <!-- MAMMIFÈRES -->
   <h2 class="section-title" id="mammiferes">Mammifères sauvages</h2>
 
-  <div class="sound-card full-width-loups">
+  <div class="sound-card wide">
     <h3>Loups – hurlements spontanés (Vercors)</h3>
     <iframe loading="lazy" title="Freesound : Loups, hurlements spontanés" src="https://freesound.org/embed/sound/iframe/762242/simple/large/"></iframe>
     <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/762242/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
   </div>
 
-  <div class="sound-card full-width-loups">
+  <div class="sound-card wide">
     <h3>Brame du cerf au cœur du Mercantour</h3>
     <iframe loading="lazy" title="Freesound : Brame du cerf" src="https://freesound.org/embed/sound/iframe/725449/simple/large/"></iframe>
     <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725449/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
@@ -556,7 +579,7 @@ document.addEventListener("DOMContentLoaded", () => {
   <!-- TROUPEAUX -->
   <h2 class="section-title" id="troupeaux">Troupeaux</h2>
 
-  <div class="sound-card full-width-loups">
+  <div class="sound-card wide">
     <h3>Passage d'un troupeau en montagne (Mercantour)</h3>
     <iframe loading="lazy" title="Freesound : Passage d'un troupeau en montagne" src="https://freesound.org/embed/sound/iframe/759899/simple/large/"></iframe>
     <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/759899/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
@@ -585,7 +608,7 @@ document.addEventListener("DOMContentLoaded", () => {
   <!-- GÉOPHONIE -->
   <h2 class="section-title" id="geophonie">Géophonie</h2>
 
-  <div class="sound-card full-width-loups">
+  <div class="sound-card wide">
     <h3>Nuit d'orage dans le Dévoluy</h3>
     <iframe loading="lazy" title="Freesound : Nuit d'orage dans le Dévoluy" src="https://freesound.org/embed/sound/iframe/740058/simple/large/"></iframe>
     <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/740058/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
@@ -636,13 +659,13 @@ document.addEventListener("DOMContentLoaded", () => {
   <!-- PAYSAGES SONORES -->
   <h2 class="section-title" id="paysages-sonores">Paysages sonores</h2>
 
-  <div class="sound-card full-width-loups">
+  <div class="sound-card wide">
     <h3>Ambiance sonore de la forêt du Peuil (Isère)</h3>
     <iframe loading="lazy" title="Freesound : Ambiance sonore de la forêt du Peuil" src="https://freesound.org/embed/sound/iframe/734530/simple/large/"></iframe>
     <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/734530/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
   </div>
 
-  <div class="sound-card full-width-loups">
+  <div class="sound-card wide">
     <h3>Souffles à Port Leucate (Aude)</h3>
     <iframe loading="lazy" title="Freesound : Souffles à Port Leucate" src="https://freesound.org/embed/sound/iframe/725103/simple/large/"></iframe>
     <p class="credits"><a href="https://freesound.org/people/Sacha.Julien/sounds/725103/" target="_blank" rel="noopener">Écouter sur Freesound</a></p>
@@ -771,46 +794,44 @@ document.addEventListener("DOMContentLoaded", () => {
 
   <h3>Découverte sonore d'un jardin urbain (Grenoble)</h3>
 
-  <div class="qui-suis-je">
+  <div class="about">
     <img loading="lazy" src="images/microforet1.jpg" class="portrait" alt="Installation sonore dans un jardin urbain">
-    <div class="sound-card">
-      <div class="bio">
-        <h2>Exposition sonore <em>in situ</em></h2>
-        <p>
-          L’enjeu ici est de proposer d’écouter des facettes choisies du lieu, d’utiliser le matériel d’enregistrement comme des outils de décalage d’écoute, voire de chercheur de son.
-          Plusieurs dispositifs sonores sont proposés, installez-vous confortablement, et plongez dans l'écoute.
-        </p>
+    <div class="bio">
+      <h2>Exposition sonore <em>in situ</em></h2>
+      <p>
+        L’enjeu ici est de proposer d’écouter des facettes choisies du lieu, d’utiliser le matériel d’enregistrement comme des outils de décalage d’écoute, voire de chercheur de son.
+        Plusieurs dispositifs sonores sont proposés, installez-vous confortablement, et plongez dans l'écoute.
+      </p>
 
-        <h3>Dispositif d’écoute 1 : l’écoute du vivant qui grouille</h3>
-        <p>
-          Un microphone imperméable et sensible (hydrophone) plongé dans un compost très actif. On réalise en direct et avec ses oreilles que la vie grouille, court, glisse…
-        </p>
+      <h3>Dispositif d’écoute 1 : l’écoute du vivant qui grouille</h3>
+      <p>
+        Un microphone imperméable et sensible (hydrophone) plongé dans un compost très actif. On réalise en direct et avec ses oreilles que la vie grouille, court, glisse…
+      </p>
 
-        <h3>Dispositif d’écoute 2 : un hydrophone plongé dans le puits</h3>
-        <p>
-          Un hydrophone plongé dans un puits. Deux autres microphones (omnidirectionnels) sont disposés autour de la cavité du puits. Les trois microphones sont reliés à un enregistreur et à deux casques. L’hydrophone capte les sons qui se propagent dans l’eau du puits, les deux microphones omnidirectionnels captent la résonance de la cavité. Les participant·es sont invité·es à faire fonctionner la poulie pour remplir le seau d’eau, à verser l’eau d’un arrosoir dans le puits et à expérimenter les différents sons que l’on peut produire.
-        </p>
+      <h3>Dispositif d’écoute 2 : un hydrophone plongé dans le puits</h3>
+      <p>
+        Un hydrophone plongé dans un puits. Deux autres microphones (omnidirectionnels) sont disposés autour de la cavité du puits. Les trois microphones sont reliés à un enregistreur et à deux casques. L’hydrophone capte les sons qui se propagent dans l’eau du puits, les deux microphones omnidirectionnels captent la résonance de la cavité. Les participant·es sont invité·es à faire fonctionner la poulie pour remplir le seau d’eau, à verser l’eau d’un arrosoir dans le puits et à expérimenter les différents sons que l’on peut produire.
+      </p>
 
-        <h3>Dispositif d’écoute 3 : des micros dans les arbres</h3>
-        <p>
-          Deux microphones omnidirectionnels sont fixés en haut d’un arbre, dans les branches. Au pied de cet arbre, des casques branchés à un enregistreur diffusent les sons captés tout là-haut. Les participant·es se retrouvent plongé·es à plusieurs mètres de hauteur, dans le vent, le bruissement des feuilles et quelques chants d’oiseaux.
-        </p>
+      <h3>Dispositif d’écoute 3 : des micros dans les arbres</h3>
+      <p>
+        Deux microphones omnidirectionnels sont fixés en haut d’un arbre, dans les branches. Au pied de cet arbre, des casques branchés à un enregistreur diffusent les sons captés tout là-haut. Les participant·es se retrouvent plongé·es à plusieurs mètres de hauteur, dans le vent, le bruissement des feuilles et quelques chants d’oiseaux.
+      </p>
 
-        <h3>Dispositif d’écoute 4 : un micro dans la ruche</h3>
-        <p>
-          Un microphone est branché à un système sans fil (HF). Il est introduit dans une ruche et relié à un enregistreur et des casques à une dizaine de mètres. Les participant·es se retrouvent immergé·es au cœur de la vie des abeilles.
-        </p>
+      <h3>Dispositif d’écoute 4 : un micro dans la ruche</h3>
+      <p>
+        Un microphone est branché à un système sans fil (HF). Il est introduit dans une ruche et relié à un enregistreur et des casques à une dizaine de mètres. Les participant·es se retrouvent immergé·es au cœur de la vie des abeilles.
+      </p>
 
-        <h3>Dispositif d’écoute 5 : des micros dans les hautes herbes</h3>
-        <p>
-          Un couple stéréo constitué de deux microphones très sensibles installés dans les hautes herbes d’une zone laissée en friche. Là où l'œil ne distingue pas de vie, pouvons-nous capter des sons intéressants&nbsp;?
-        </p>
+      <h3>Dispositif d’écoute 5 : des micros dans les hautes herbes</h3>
+      <p>
+        Un couple stéréo constitué de deux microphones très sensibles installés dans les hautes herbes d’une zone laissée en friche. Là où l'œil ne distingue pas de vie, pouvons-nous capter des sons intéressants&nbsp;?
+      </p>
 
-        <h3>Dispositif d’écoute 6 : un micro canon pour isoler les sons</h3>
-        <p>
-          Un microphone très directionnel est proposé. Les participant·es peuvent se promener dans le jardin pour cueillir les sons dénichés.
-        </p>
-      </div>
+      <h3>Dispositif d’écoute 6 : un micro canon pour isoler les sons</h3>
+      <p>
+        Un microphone très directionnel est proposé. Les participant·es peuvent se promener dans le jardin pour cueillir les sons dénichés.
+      </p>
     </div>
   </div>
 
@@ -826,12 +847,12 @@ document.addEventListener("DOMContentLoaded", () => {
     <p>Comment se manifeste le son du vivant&nbsp;? Quels éveils, décadrages, révélations cette écoute nous propose-t-elle&nbsp;? Il s’agira d’expérimenter de nouvelles manières de connaître la ville, à travers des expériences sonores et des pratiques sensibles, qui nous invitent à la repenser et à la réinventer.</p>
 
     <p>L’école d’hiver du CRESSON portera cette année une attention particulière au parc urbain Jean Verlhac, situé près de l’école d’architecture, au cœur du quartier de la Villeneuve, conçu autour d’un idéal de cohabitation entre nature et urbain (Clément, 1985). Quelle est aujourd’hui la réalité de cette cohabitation&nbsp;? Comment développer une approche qui examine et comprend les environnements sonores urbains en intégrant l’ensemble du vivant, émetteur et récepteur&nbsp;? Quels espaces et temps de convivialité entre les divers aspects du vivant cela peut-il engendrer, et quelles postures cela implique-t-il&nbsp;?</p>
+  </div>
 
-    <div class="photo-grid">
-      <img loading="lazy" src="images/winterschool.jpg" alt="WinterSchool du CRESSON, parc Jean Verlhac">
-      <img loading="lazy" src="images/winterschool3.jpg" alt="WinterSchool du CRESSON, parc Jean Verlhac">
-      <img loading="lazy" src="images/winterschool1.jpeg" alt="WinterSchool du CRESSON, parc Jean Verlhac">
-    </div>
+  <div class="photo-grid">
+    <img loading="lazy" src="images/winterschool.jpg" alt="WinterSchool du CRESSON, parc Jean Verlhac">
+    <img loading="lazy" src="images/winterschool3.jpg" alt="WinterSchool du CRESSON, parc Jean Verlhac">
+    <img loading="lazy" src="images/winterschool1.jpeg" alt="WinterSchool du CRESSON, parc Jean Verlhac">
   </div>
 
   <!-- À PROPOS -->
@@ -839,23 +860,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
   <h2 class="section-title" id="qui-suis-je">Qui suis-je</h2>
 
-  <div class="qui-suis-je">
+  <div class="about">
     <img src="images/photo1.jpg" alt="Portrait de Sacha Julien" class="portrait">
-    <div class="sound-card">
-      <div class="bio">
-        <p>
-          Je suis guide nature, audio-naturaliste et preneur de son. Passionné par l’étude et la compréhension du vivant, en particulier par l’évolution des chants des oiseaux, j’ai à cœur de partager et d’explorer ces mystères par une démarche qui mêle les approches scientifiques, sensibles et artistiques.
-        </p>
+    <div class="bio">
+      <p>
+        Je suis guide nature, audio-naturaliste et preneur de son. Passionné par l’étude et la compréhension du vivant, en particulier par l’évolution des chants des oiseaux, j’ai à cœur de partager et d’explorer ces mystères par une démarche qui mêle les approches scientifiques, sensibles et artistiques.
+      </p>
 
-        <p>
-          Dans cette démarche, le son me sert de fil conducteur. L’écoute et la captation sonore sont de formidables moyens de plonger dans l’exploration du monde qui nous entoure. J’apprécie particulièrement les enregistrements de terrain, dits «&nbsp;field recording&nbsp;», véritables affûts sonores, permettant de (re)constituer des paysages… sonores&nbsp;!
-        </p>
+      <p>
+        Dans cette démarche, le son me sert de fil conducteur. L’écoute et la captation sonore sont de formidables moyens de plonger dans l’exploration du monde qui nous entoure. J’apprécie particulièrement les enregistrements de terrain, dits «&nbsp;field recording&nbsp;», véritables affûts sonores, permettant de (re)constituer des paysages… sonores&nbsp;!
+      </p>
 
-        <p>
-          J’anime donc des balades à la découverte de l’environnement sonore, des ateliers de prise de son et des expositions sonores.
-          Le son offre aussi la possibilité de questionner le lien qui existe entre le monde vivant et les humains, par la récolte de témoignages oraux&nbsp;: quels échos ces chants d’oiseaux ont-ils dans notre langage, dans nos histoires et dans nos vies&nbsp;?
-        </p>
-      </div>
+      <p>
+        J’anime donc des balades à la découverte de l’environnement sonore, des ateliers de prise de son et des expositions sonores.
+        Le son offre aussi la possibilité de questionner le lien qui existe entre le monde vivant et les humains, par la récolte de témoignages oraux&nbsp;: quels échos ces chants d’oiseaux ont-ils dans notre langage, dans nos histoires et dans nos vies&nbsp;?
+      </p>
     </div>
   </div>
 
@@ -888,7 +907,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <p>
       Vous pouvez m'écrire par email :
       <!-- À VÉRIFIER : l'extension « .me » est inhabituelle pour Proton (.com, proton.me, pm.me) -->
-      <a href="mailto:sacha.julien@proton.me">sacha.julien@proton.me</a>
+      <a href="mailto:sacha.julien@protonmail.me">sacha.julien@protonmail.me</a>
     </p>
   </section>
 
@@ -897,9 +916,41 @@ document.addEventListener("DOMContentLoaded", () => {
 <footer>
   © 2026 Sacha Julien — Cueilleur de sons
 </footer>
-</div>
+
+<script>
+/* Mode écoute immersive : le reste de la page s'estompe quand on survole un lecteur */
+document.addEventListener("DOMContentLoaded", () => {
+  const cards = document.querySelectorAll(".sound-card");
+  let active = null;
+  let timer = null;
+
+  cards.forEach(card => {
+    const iframe = card.querySelector("iframe");
+    if (!iframe) return;
+
+    const activate = () => {
+      clearTimeout(timer);
+      cards.forEach(c => c.classList.remove("immersive-active"));
+      card.classList.add("immersive-active");
+      document.body.classList.add("immersive");
+      active = card;
+    };
+
+    iframe.addEventListener("mouseenter", activate);
+    iframe.addEventListener("focus", activate);
+
+    card.addEventListener("mouseleave", () => {
+      timer = setTimeout(() => {
+        if (active === card) {
+          document.body.classList.remove("immersive");
+          card.classList.remove("immersive-active");
+          active = null;
+        }
+      }, 1200);
+    });
+  });
+});
+</script>
 
 </body>
 </html>
-<script data-goatcounter="https://sachajulien.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
