@@ -131,21 +131,23 @@
   <p>Titre de ta fiction, courte description (durée, année, contexte de création).</p>
 
   <figure class="player">
-    <img src="images/nunatak_nicole_1.png"
-         alt="Description de la photo (utile pour l'accessibilité)"
-         width="1200" height="800"
+    <img class="player-cover"
+         src="images/nunatak_nicole_1.png"
+         alt="Description de la photo"
+         width="160" height="160"
          loading="lazy">
 
-    <audio controls preload="none">
-      <source src="NEP.mp3" type="audio/mpeg">
-      Ton navigateur ne supporte pas la lecture audio.
-      <a href="NEP.mp3" download>Télécharger le fichier</a>.
-    </audio>
-
-    <figcaption>Écoute au casque recommandée. Photo : Sacha Julien.</figcaption>
+    <div class="player-body">
+      <span class="player-label">Fiction sonore</span>
+      <audio controls preload="none">
+        <source src="NEP.mp3" type="audio/mpeg">
+        Ton navigateur ne supporte pas la lecture audio.
+        <a href="NEP.mp3" download>Télécharger le fichier</a>.
+      </audio>
+      <figcaption>Écoute au casque recommandée. Photo : Sacha Julien.</figcaption>
+    </div>
   </figure>
 </section>
-
   <h3>Découverte sonore d'un jardin urbain (Grenoble)</h3>
 
   <div class="about">

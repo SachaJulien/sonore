@@ -433,3 +433,56 @@ body.immersive .sound-card.immersive-active { box-shadow: 0 0 0 1px rgba(243,182
   .portrait { width: 200px; }
   .grid { gap: 20px; }
 }
+
+
+
+.lecture { max-width: 800px; margin: 3rem auto; padding: 0 1.5rem; }
+
+.lecture .player {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 1.25rem;
+  background: #1c1c1c;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .35);
+}
+
+.lecture .player-cover {
+  flex: 0 0 auto;
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 0;
+}
+
+.lecture .player-body { flex: 1; min-width: 0; }
+
+.lecture .player-label {
+  display: block;
+  font-size: .75rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: .6;
+  margin-bottom: .6rem;
+}
+
+.lecture .player audio {
+  width: 100%;
+  height: 48px;
+  border-radius: 24px;
+}
+
+.lecture .player figcaption {
+  font-size: .85rem;
+  opacity: .65;
+  margin-top: .7rem;
+}
+
+@media (max-width: 560px) {
+  .lecture .player { flex-direction: column; align-items: stretch; text-align: center; }
+  .lecture .player-cover { width: 100px; height: 100px; align-self: center; }
+}
