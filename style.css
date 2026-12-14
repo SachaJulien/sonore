@@ -484,3 +484,18 @@ body.immersive .sound-card.immersive-active { box-shadow: 0 0 0 1px rgba(243,182
   opacity: .7;
   margin-top: 1rem;
 }
+
+.photo-single {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0 .75rem;
+}
+
+.photo-single img {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .45);
+}
