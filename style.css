@@ -445,7 +445,7 @@ body.immersive .sound-card.immersive-active { box-shadow: 0 0 0 1px rgba(243,182
   gap: 1.5rem;
   margin: 2rem auto 0;
   padding: 2.5rem 2rem;
-  background: linear-gradient(160deg, #202020, #161616);
+  background: linear-gradient(160deg, #e69720d8, #fdcd0de5);
   border: 1px solid rgba(255, 255, 255, .15);
   border-radius: 16px;
   box-shadow: 0 16px 50px rgba(0, 0, 0, .5);
@@ -458,7 +458,7 @@ body.immersive .sound-card.immersive-active { box-shadow: 0 0 0 1px rgba(243,182
   object-fit: cover;
   border-radius: 12px;
   margin: 0;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+  box-shadow: 0 10px 30px rgba(20, 14, 1, 0.826);
 }
 
 .lecture .player-body { width: 100%; max-width: 640px; }
